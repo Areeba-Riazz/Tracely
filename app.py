@@ -24,4 +24,4 @@ with gr.Blocks(title="Tracely · Forensics for AI Agents") as demo:
 app = gr.mount_gradio_app(fastapi_app, demo, path="/gradio")
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(ssr_mode=False)
