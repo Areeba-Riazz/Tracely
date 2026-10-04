@@ -1,0 +1,421 @@
+{
+  "synthetic": true,
+  "generated_at": "2026-10-04",
+  "seed": 42,
+  "runs": [
+    {
+      "id": "run_001",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_tool_args",
+      "task": "Book the cheapest flight under a cap.",
+      "failure_summary": "A tool was called with the wrong timezone or unit.",
+      "root_step": 1
+    },
+    {
+      "id": "run_002",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_retrieval",
+      "task": "Schedule a meeting in the user's timezone.",
+      "failure_summary": "An archived policy document was retrieved instead of the current one.",
+      "root_step": 3
+    },
+    {
+      "id": "run_003",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_tool_output",
+      "task": "Check refund eligibility for a recent purchase.",
+      "failure_summary": "Search ignored a price/filter constraint and returned an out-of-range item.",
+      "root_step": 4
+    },
+    {
+      "id": "run_004",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_retrieval",
+      "task": "Schedule a meeting in the user's timezone.",
+      "failure_summary": "An archived policy document was retrieved instead of the current one.",
+      "root_step": 2
+    },
+    {
+      "id": "run_005",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_retrieval",
+      "task": "Book the cheapest flight under a cap.",
+      "failure_summary": "An archived policy document was retrieved instead of the current one.",
+      "root_step": 1
+    },
+    {
+      "id": "run_006",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_retrieval",
+      "task": "Answer from the current policy only.",
+      "failure_summary": "An archived policy document was retrieved instead of the current one.",
+      "root_step": 3
+    },
+    {
+      "id": "run_007",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_tool_output",
+      "task": "Find the cheapest laptop under a budget.",
+      "failure_summary": "Search ignored a price/filter constraint and returned an out-of-range item.",
+      "root_step": 2
+    },
+    {
+      "id": "run_008",
+      "synthetic": true,
+      "verified": true,
+      "cause": "wrong_plan",
+      "task": "Schedule a meeting in the user's timezone.",
+      "failure_summary": "The plan dropped a hard constraint before any tool was called.",
+      "root_step": 4
+    },
+    {
+      "id": "run_009",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_tool_args",
+      "task": "Answer from the current policy only.",
+      "failure_summary": "A tool was called with the wrong timezone or unit.",
+      "root_step": 3
+    },
+    {
+      "id": "run_010",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_tool_output",
+      "task": "Find the cheapest laptop under a budget.",
+      "failure_summary": "Search ignored a price/filter constraint and returned an out-of-range item.",
+      "root_step": 1
+    },
+    {
+      "id": "run_011",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_tool_args",
+      "task": "Find the cheapest laptop under a budget.",
+      "failure_summary": "A tool was called with the wrong timezone or unit.",
+      "root_step": 1
+    },
+    {
+      "id": "run_012",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_retrieval",
+      "task": "Answer from the current policy only.",
+      "failure_summary": "An archived policy document was retrieved instead of the current one.",
+      "root_step": 1
+    },
+    {
+      "id": "run_013",
+      "synthetic": true,
+      "verified": true,
+      "cause": "wrong_plan",
+      "task": "Answer from the current policy only.",
+      "failure_summary": "The plan dropped a hard constraint before any tool was called.",
+      "root_step": 2
+    },
+    {
+      "id": "run_014",
+      "synthetic": true,
+      "verified": true,
+      "cause": "misread_result",
+      "task": "Answer from the current policy only.",
+      "failure_summary": "A later reasoning step ignored a correct tool result.",
+      "root_step": 2
+    },
+    {
+      "id": "run_015",
+      "synthetic": true,
+      "verified": true,
+      "cause": "misread_result",
+      "task": "Book the cheapest flight under a cap.",
+      "failure_summary": "A later reasoning step ignored a correct tool result.",
+      "root_step": 3
+    },
+    {
+      "id": "run_016",
+      "synthetic": true,
+      "verified": true,
+      "cause": "wrong_plan",
+      "task": "Schedule a meeting in the user's timezone.",
+      "failure_summary": "The plan dropped a hard constraint before any tool was called.",
+      "root_step": 3
+    },
+    {
+      "id": "run_017",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_retrieval",
+      "task": "Find the cheapest laptop under a budget.",
+      "failure_summary": "An archived policy document was retrieved instead of the current one.",
+      "root_step": 2
+    },
+    {
+      "id": "run_018",
+      "synthetic": true,
+      "verified": false,
+      "cause": "unresolved",
+      "task": "Check refund eligibility for a recent purchase.",
+      "failure_summary": "Replay rejected every candidate; cause left unverified.",
+      "root_step": null
+    },
+    {
+      "id": "run_019",
+      "synthetic": true,
+      "verified": false,
+      "cause": "unresolved",
+      "task": "Schedule a meeting in the user's timezone.",
+      "failure_summary": "Replay rejected every candidate; cause left unverified.",
+      "root_step": null
+    },
+    {
+      "id": "run_020",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_tool_output",
+      "task": "Find the cheapest laptop under a budget.",
+      "failure_summary": "Search ignored a price/filter constraint and returned an out-of-range item.",
+      "root_step": 1
+    },
+    {
+      "id": "run_021",
+      "synthetic": true,
+      "verified": false,
+      "cause": "unresolved",
+      "task": "Book the cheapest flight under a cap.",
+      "failure_summary": "Replay rejected every candidate; cause left unverified.",
+      "root_step": null
+    },
+    {
+      "id": "run_022",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_tool_args",
+      "task": "Find the cheapest laptop under a budget.",
+      "failure_summary": "A tool was called with the wrong timezone or unit.",
+      "root_step": 2
+    },
+    {
+      "id": "run_023",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_tool_output",
+      "task": "Find the cheapest laptop under a budget.",
+      "failure_summary": "Search ignored a price/filter constraint and returned an out-of-range item.",
+      "root_step": 1
+    },
+    {
+      "id": "run_024",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_tool_output",
+      "task": "Schedule a meeting in the user's timezone.",
+      "failure_summary": "Search ignored a price/filter constraint and returned an out-of-range item.",
+      "root_step": 2
+    },
+    {
+      "id": "run_025",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_tool_args",
+      "task": "Answer from the current policy only.",
+      "failure_summary": "A tool was called with the wrong timezone or unit.",
+      "root_step": 3
+    },
+    {
+      "id": "run_026",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_tool_output",
+      "task": "Check refund eligibility for a recent purchase.",
+      "failure_summary": "Search ignored a price/filter constraint and returned an out-of-range item.",
+      "root_step": 2
+    },
+    {
+      "id": "run_027",
+      "synthetic": true,
+      "verified": true,
+      "cause": "wrong_plan",
+      "task": "Find the cheapest laptop under a budget.",
+      "failure_summary": "The plan dropped a hard constraint before any tool was called.",
+      "root_step": 2
+    },
+    {
+      "id": "run_028",
+      "synthetic": true,
+      "verified": true,
+      "cause": "wrong_plan",
+      "task": "Check refund eligibility for a recent purchase.",
+      "failure_summary": "The plan dropped a hard constraint before any tool was called.",
+      "root_step": 3
+    },
+    {
+      "id": "run_029",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_tool_output",
+      "task": "Answer from the current policy only.",
+      "failure_summary": "Search ignored a price/filter constraint and returned an out-of-range item.",
+      "root_step": 4
+    },
+    {
+      "id": "run_030",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_tool_output",
+      "task": "Check refund eligibility for a recent purchase.",
+      "failure_summary": "Search ignored a price/filter constraint and returned an out-of-range item.",
+      "root_step": 1
+    },
+    {
+      "id": "run_031",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_tool_output",
+      "task": "Answer from the current policy only.",
+      "failure_summary": "Search ignored a price/filter constraint and returned an out-of-range item.",
+      "root_step": 3
+    },
+    {
+      "id": "run_032",
+      "synthetic": true,
+      "verified": true,
+      "cause": "misread_result",
+      "task": "Schedule a meeting in the user's timezone.",
+      "failure_summary": "A later reasoning step ignored a correct tool result.",
+      "root_step": 1
+    },
+    {
+      "id": "run_033",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_tool_args",
+      "task": "Check refund eligibility for a recent purchase.",
+      "failure_summary": "A tool was called with the wrong timezone or unit.",
+      "root_step": 3
+    },
+    {
+      "id": "run_034",
+      "synthetic": true,
+      "verified": false,
+      "cause": "unresolved",
+      "task": "Schedule a meeting in the user's timezone.",
+      "failure_summary": "Replay rejected every candidate; cause left unverified.",
+      "root_step": null
+    },
+    {
+      "id": "run_035",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_retrieval",
+      "task": "Check refund eligibility for a recent purchase.",
+      "failure_summary": "An archived policy document was retrieved instead of the current one.",
+      "root_step": 3
+    },
+    {
+      "id": "run_036",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_tool_output",
+      "task": "Answer from the current policy only.",
+      "failure_summary": "Search ignored a price/filter constraint and returned an out-of-range item.",
+      "root_step": 2
+    },
+    {
+      "id": "run_037",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_retrieval",
+      "task": "Find the cheapest laptop under a budget.",
+      "failure_summary": "An archived policy document was retrieved instead of the current one.",
+      "root_step": 1
+    },
+    {
+      "id": "run_038",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_tool_output",
+      "task": "Answer from the current policy only.",
+      "failure_summary": "Search ignored a price/filter constraint and returned an out-of-range item.",
+      "root_step": 4
+    },
+    {
+      "id": "run_039",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_tool_args",
+      "task": "Find the cheapest laptop under a budget.",
+      "failure_summary": "A tool was called with the wrong timezone or unit.",
+      "root_step": 4
+    },
+    {
+      "id": "run_040",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_tool_args",
+      "task": "Answer from the current policy only.",
+      "failure_summary": "A tool was called with the wrong timezone or unit.",
+      "root_step": 2
+    },
+    {
+      "id": "run_041",
+      "synthetic": true,
+      "verified": true,
+      "cause": "wrong_plan",
+      "task": "Schedule a meeting in the user's timezone.",
+      "failure_summary": "The plan dropped a hard constraint before any tool was called.",
+      "root_step": 2
+    },
+    {
+      "id": "run_042",
+      "synthetic": true,
+      "verified": false,
+      "cause": "unresolved",
+      "task": "Find the cheapest laptop under a budget.",
+      "failure_summary": "Replay rejected every candidate; cause left unverified.",
+      "root_step": null
+    },
+    {
+      "id": "run_043",
+      "synthetic": true,
+      "verified": false,
+      "cause": "unresolved",
+      "task": "Find the cheapest laptop under a budget.",
+      "failure_summary": "Replay rejected every candidate; cause left unverified.",
+      "root_step": null
+    },
+    {
+      "id": "run_044",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_retrieval",
+      "task": "Find the cheapest laptop under a budget.",
+      "failure_summary": "An archived policy document was retrieved instead of the current one.",
+      "root_step": 4
+    },
+    {
+      "id": "run_045",
+      "synthetic": true,
+      "verified": true,
+      "cause": "misread_result",
+      "task": "Check refund eligibility for a recent purchase.",
+      "failure_summary": "A later reasoning step ignored a correct tool result.",
+      "root_step": 4
+    },
+    {
+      "id": "run_046",
+      "synthetic": true,
+      "verified": true,
+      "cause": "bad_retrieval",
+      "task": "Book the cheapest flight under a cap.",
+      "failure_summary": "An archived policy document was retrieved instead of the current one.",
+      "root_step": 3
+    }
+  ]
+}

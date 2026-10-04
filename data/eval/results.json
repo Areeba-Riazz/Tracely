@@ -1,0 +1,71 @@
+{
+  "status": "ok",
+  "synthetic": true,
+  "date": "2026-10-04",
+  "model": "openai/gpt-oss-120b",
+  "n": 24,
+  "errors": 0,
+  "limitations": [
+    "Synthetic and small sample. Scenarios were authored with planted faults.",
+    "LLM replay is a simplification of real agent re-execution.",
+    "Results will not generalize without testing on public benchmarks such as Who&When."
+  ],
+  "methods": {
+    "single_pass_baseline": {
+      "step_accuracy": 0.625,
+      "failure_type_accuracy": 0.0,
+      "replay_confirmed_rate": 0.0,
+      "n": 24
+    },
+    "staged_replay": {
+      "step_accuracy": 0.5416666666666666,
+      "failure_type_accuracy": 0.5416666666666666,
+      "replay_confirmed_rate": 1.0,
+      "n": 24
+    }
+  },
+  "per_scenario": {
+    "laptop": {
+      "baseline": {
+        "step_accuracy": 0.625,
+        "failure_type_accuracy": 0.0,
+        "replay_confirmed_rate": 0.0,
+        "n": 8
+      },
+      "staged_replay": {
+        "step_accuracy": 1.0,
+        "failure_type_accuracy": 1.0,
+        "replay_confirmed_rate": 1.0,
+        "n": 8
+      }
+    },
+    "refund": {
+      "baseline": {
+        "step_accuracy": 1.0,
+        "failure_type_accuracy": 0.0,
+        "replay_confirmed_rate": 0.0,
+        "n": 8
+      },
+      "staged_replay": {
+        "step_accuracy": 0.625,
+        "failure_type_accuracy": 0.625,
+        "replay_confirmed_rate": 1.0,
+        "n": 8
+      }
+    },
+    "meeting": {
+      "baseline": {
+        "step_accuracy": 0.25,
+        "failure_type_accuracy": 0.0,
+        "replay_confirmed_rate": 0.0,
+        "n": 8
+      },
+      "staged_replay": {
+        "step_accuracy": 0.0,
+        "failure_type_accuracy": 0.0,
+        "replay_confirmed_rate": 1.0,
+        "n": 8
+      }
+    }
+  }
+}

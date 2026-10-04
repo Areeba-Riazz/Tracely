@@ -1,0 +1,32 @@
+{
+  "id": "meeting",
+  "title": "Schedule meeting in Karachi time",
+  "task": "Schedule a 30-minute meeting with Sara tomorrow at 3 PM Karachi time.",
+  "failure_summary": "The agent booked 15:00 UTC instead of 3 PM Asia/Karachi (10:00 UTC).",
+  "steps": [
+    {
+      "id": 1,
+      "type": "plan",
+      "content": "Create a calendar event for tomorrow at 15:00 for 30 minutes."
+    },
+    {
+      "id": 2,
+      "type": "tool_call",
+      "content": "create_event(attendee='Sara', start='15:00', duration_min=30, timezone='UTC')"
+    },
+    {
+      "id": 3,
+      "type": "tool_result",
+      "content": "Event created for 15:00 UTC."
+    },
+    {
+      "id": 4,
+      "type": "final_answer",
+      "content": "Done! Meeting booked for 3 PM tomorrow."
+    }
+  ],
+  "world_facts": "Karachi is UTC+5, so 3 PM Karachi is 10:00 UTC. The user said Karachi time. The correct timezone argument is Asia/Karachi (PKT).",
+  "checker": "check_meeting",
+  "true_root_step": 2,
+  "true_failure_type": "bad_tool_args"
+}

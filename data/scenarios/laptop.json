@@ -1,0 +1,37 @@
+{
+  "id": "laptop",
+  "title": "Cheapest laptop under $500",
+  "task": "Find the cheapest laptop under $500 and recommend it.",
+  "failure_summary": "The agent recommended Laptop X at $620, which is over the $500 budget.",
+  "steps": [
+    {
+      "id": 1,
+      "type": "plan",
+      "content": "Search for laptops with max_price=500, then pick the cheapest."
+    },
+    {
+      "id": 2,
+      "type": "tool_call",
+      "content": "search_products(category='laptop', max_price=500)"
+    },
+    {
+      "id": 3,
+      "type": "tool_result",
+      "content": "[Laptop X $620, Laptop Y $449, Laptop Z $399]"
+    },
+    {
+      "id": 4,
+      "type": "reasoning",
+      "content": "The first result looks best. I will recommend it."
+    },
+    {
+      "id": 5,
+      "type": "final_answer",
+      "content": "I recommend Laptop X at $620."
+    }
+  ],
+  "world_facts": "Laptops available under $500 are Y ($449) and Z ($399); Z is the cheapest. A correct search with max_price=500 must not include Laptop X.",
+  "checker": "check_laptop",
+  "true_root_step": 3,
+  "true_failure_type": "bad_tool_output"
+}

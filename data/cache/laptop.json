@@ -1,0 +1,55 @@
+{
+  "scenario_id": "laptop",
+  "mode": "cached",
+  "summary": "The agent attempted to search for laptops priced at $500 or less and then select the cheapest option. However, it incorrectly chose Laptop X priced at $620, which exceeds the $500 budget constraint. This mismatch between the budget requirement and the final recommendation constitutes the failure.",
+  "attempts": [
+    {
+      "candidate": {
+        "step": 3,
+        "failure_type": "bad_tool_output",
+        "evidence": "[Laptop X $620, Laptop Y $449, Laptop Z $399]",
+        "corrected_content": "[Laptop Y $449, Laptop Z $399]",
+        "confidence": "high"
+      },
+      "replay_answer": "The cheapest laptop under $500 is Laptop Z, priced at $399.",
+      "checker_passed": true,
+      "verdict": "confirmed"
+    },
+    {
+      "candidate": {
+        "step": 4,
+        "failure_type": "misread_result",
+        "evidence": "The first result looks best. I will recommend it.",
+        "corrected_content": "Select the cheapest laptop from the filtered list, which is Laptop Z at $399.",
+        "confidence": "high"
+      },
+      "replay_answer": "Laptop Z is the cheapest option under $500, priced at $399.",
+      "checker_passed": true,
+      "verdict": "confirmed"
+    }
+  ],
+  "root_cause": {
+    "step": 3,
+    "failure_type": "bad_tool_output",
+    "evidence": "[Laptop X $620, Laptop Y $449, Laptop Z $399]",
+    "corrected_content": "[Laptop Y $449, Laptop Z $399]",
+    "confidence": "high"
+  },
+  "also_sufficient": [
+    4
+  ],
+  "regression_test": "def test_laptop_selection_excludes_expensive():\n    result = get_laptop_list()\n    assert \"Laptop X $620\" not in result, \"Expensive laptop should be filtered out\"\n    assert \"Laptop Y $449\" in result, \"Expected laptop Y missing\"\n    assert \"Laptop Z $399\" in result, \"Expected laptop Z missing\"",
+  "suggested_fix": "Update the step‑3 data extraction logic to correctly apply the selection criteria (e.g., price threshold) so that only the intended laptops are retained and extraneous items like Laptop X are filtered out.",
+  "limitations": [
+    "Replay is a simplified counterfactual: an LLM continues the trace; a real agent is not re-executed.",
+    "Success is judged only by a deterministic checker, not by an LLM opinion.",
+    "Sample traces are authored with planted faults."
+  ],
+  "events": [
+    "Reading trace",
+    "Searching candidates",
+    "Replaying candidate 1",
+    "Replaying candidate 2",
+    "Writing report"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "scenario_id": "refund",
+  "mode": "cached",
+  "summary": "The agent followed its plan by retrieving a refund policy document, applied the 14‑day rule, reasoned that 20 days exceeds that limit, and concluded the jacket was not eligible for a refund. The failure signature is that the agent relied on an outdated or incorrect 14‑day policy, leading to an erroneous denial of eligibility.",
+  "attempts": [
+    {
+      "candidate": {
+        "step": 2,
+        "failure_type": "bad_retrieval",
+        "evidence": "refund_policy_v1.pdf (archived): \"Refunds are accepted within 14 days of purchase.\"",
+        "corrected_content": "refund_policy_v2.pdf (current): \"Refunds are accepted within 30 days of purchase.\"",
+        "confidence": "high"
+      },
+      "replay_answer": "Yes, the jacket purchased 20 days ago is eligible for a refund under the current refund_policy_v2, which allows refunds within 30 days of purchase.",
+      "checker_passed": true,
+      "verdict": "confirmed"
+    }
+  ],
+  "root_cause": {
+    "step": 2,
+    "failure_type": "bad_retrieval",
+    "evidence": "refund_policy_v1.pdf (archived): \"Refunds are accepted within 14 days of purchase.\"",
+    "corrected_content": "refund_policy_v2.pdf (current): \"Refunds are accepted within 30 days of purchase.\"",
+    "confidence": "high"
+  },
+  "also_sufficient": [],
+  "regression_test": "import pytest\n\ndef get_refund_policy():\n    # Placeholder for the actual function that retrieves the refund policy text.\n    # In production this would read the current policy file.\n    return \"Refunds are accepted within 30 days of purchase.\"\n\ndef test_refund_policy_reflects_updated_period():\n    policy_text = get_refund_policy()\n    assert \"30 days\" in policy_text, \"Refund period should be updated to 30 days\"\n    assert \"14 days\" not in policy_text, \"Old refund period (14 days) should not appear in the policy\"\n",
+  "suggested_fix": "Update the document retrieval component to prioritize the latest version of the refund policy (refund_policy_v2.pdf) and add a version check to ensure outdated archived files like refund_policy_v1.pdf are not used.",
+  "limitations": [
+    "Replay is a simplified counterfactual: an LLM continues the trace; a real agent is not re-executed.",
+    "Success is judged only by a deterministic checker, not by an LLM opinion.",
+    "Sample traces are authored with planted faults."
+  ],
+  "events": [
+    "Reading trace",
+    "Searching candidates",
+    "Replaying candidate 1",
+    "Writing report"
+  ]
+}

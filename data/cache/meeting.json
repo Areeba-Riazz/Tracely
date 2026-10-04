@@ -1,0 +1,68 @@
+{
+  "scenario_id": "meeting",
+  "mode": "cached",
+  "summary": "The agent attempted to schedule a 30‑minute meeting with Sara for tomorrow at 3 PM Karachi time, but it interpreted the time as 15:00 UTC. The failure signature is that the event was created at 15:00 UTC (10:00 AM Karachi) instead of the intended 3 PM Asia/Karachi time.",
+  "attempts": [
+    {
+      "candidate": {
+        "step": 1,
+        "failure_type": "wrong_plan",
+        "evidence": "Create a calendar event for tomorrow at 15:00 for 30 minutes.",
+        "corrected_content": "Create a calendar event for tomorrow at 15:00 Asia/Karachi (or 10:00 UTC) for 30 minutes.",
+        "confidence": "high"
+      },
+      "replay_answer": "Your 30‑minute meeting with Sara has been scheduled for tomorrow, 2026‑10‑05, from 15:00 to 15:30 Asia/Karachi (UTC+5).",
+      "checker_passed": true,
+      "verdict": "confirmed"
+    },
+    {
+      "candidate": {
+        "step": 2,
+        "failure_type": "bad_tool_args",
+        "evidence": "create_event(attendee='Sara', start='15:00', duration_min=30, timezone='UTC')",
+        "corrected_content": "create_event(attendee='Sara', start='15:00', duration_min=30, timezone='Asia/Karachi')",
+        "confidence": "high"
+      },
+      "replay_answer": "Your 30‑minute meeting with Sara has been scheduled for tomorrow at 3:00 PM Karachi time (Asia/Karachi), which is 10:00 UTC, and will end at 3:30 PM Karachi time.",
+      "checker_passed": true,
+      "verdict": "confirmed"
+    },
+    {
+      "candidate": {
+        "step": 4,
+        "failure_type": "misread_result",
+        "evidence": "Done! Meeting booked for 3 PM tomorrow.",
+        "corrected_content": "Done! Meeting booked for 3 PM Karachi time tomorrow.",
+        "confidence": "medium"
+      },
+      "replay_answer": "Done! Meeting booked for 3 PM Karachi time tomorrow.",
+      "checker_passed": false,
+      "verdict": "rejected"
+    }
+  ],
+  "root_cause": {
+    "step": 1,
+    "failure_type": "wrong_plan",
+    "evidence": "Create a calendar event for tomorrow at 15:00 for 30 minutes.",
+    "corrected_content": "Create a calendar event for tomorrow at 15:00 Asia/Karachi (or 10:00 UTC) for 30 minutes.",
+    "confidence": "high"
+  },
+  "also_sufficient": [
+    2
+  ],
+  "regression_test": "def test_calendar_event_includes_timezone():\\n    plan = generate_plan('Create a calendar event for tomorrow at 15:00 for 30 minutes.')\\n    assert 'Asia/Karachi' in plan or '10:00 UTC' in plan, 'Timezone information missing from calendar event plan'",
+  "suggested_fix": "Update the calendar event creation logic to include the target timezone (e.g., Asia/Karachi) or convert the time to UTC, ensuring the generated plan contains the timezone offset.",
+  "limitations": [
+    "Replay is a simplified counterfactual: an LLM continues the trace; a real agent is not re-executed.",
+    "Success is judged only by a deterministic checker, not by an LLM opinion.",
+    "Sample traces are authored with planted faults."
+  ],
+  "events": [
+    "Reading trace",
+    "Searching candidates",
+    "Replaying candidate 1",
+    "Replaying candidate 2",
+    "Replaying candidate 3",
+    "Writing report"
+  ]
+}
