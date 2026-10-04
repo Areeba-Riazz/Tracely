@@ -6,7 +6,6 @@ Mounts the Tracely FastAPI backend and custom forensics UI directly into Gradio.
 from __future__ import annotations
 
 import gradio as gr
-import uvicorn
 from app.main import app as fastapi_app
 
 custom_view = """
@@ -21,7 +20,8 @@ custom_view = """
 with gr.Blocks(title="Tracely · Forensics for AI Agents") as demo:
     gr.HTML(custom_view)
 
-app = gr.mount_gradio_app(fastapi_app, demo, path="/")
+# Mount Gradio interface to the FastAPI application
+app = gr.mount_gradio_app(fastapi_app, demo, path="/gradio")
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=7860)
+    demo.launch()
