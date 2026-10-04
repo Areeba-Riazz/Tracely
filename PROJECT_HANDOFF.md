@@ -11,7 +11,7 @@
 AI agents frequently fail in multi-step workflows. When a failure occurs, the visible error (e.g. Step 5) is rarely where the defect started. An erroneous tool output or an archived retrieval at Step 2 or 3 often poisons the agent's context.
 
 ### How Tracely Solves This:
-Instead of asking an LLM for an opinion on which step failed (which gets tricked by decoys ~40–50% of the time), Tracely proves root cause through **interventional counterfactual replay**:
+Instead of relying solely on single-pass LLM attribution (on our 24-variant synthetic test, the single-pass baseline reached 62.5% step accuracy), Tracely proves root cause through **interventional counterfactual replay**:
 1. **Stage A (Global Read):** Summarizes the goal and failure signature.
 2. **Stage B (Candidate Search):** Identifies suspect steps ordered earliest-first.
 3. **Stage D (Counterfactual Replay & Deterministic Check):** Patches the trace with a corrected step, prompts the agent to continue from that point, and runs **strict deterministic Python assertion code** on the final answer.

@@ -12,6 +12,14 @@
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
+  <!-- Server Wakeup Banner for Cold Starts -->
+  <div id="server-wakeup-banner" class="wakeup-banner hidden" role="status" aria-live="polite">
+    <div class="wakeup-banner-content">
+      <div class="spinner-small"></div>
+      <span>Waking up the server (free hosting), this can take up to a minute.</span>
+    </div>
+  </div>
+
   <!-- Global Announcements for Screen Readers -->
   <div id="sr-announcements" class="sr-only" aria-live="polite" style="position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden;"></div>
 
@@ -420,20 +428,25 @@
               <tbody id="eval-table-body">
                 <tr>
                   <td><strong>Single-pass LLM Baseline</strong><br><span style="font-size:0.75rem; color:var(--muted);">"Which single step is the root cause?" in one prompt</span></td>
-                  <td><span class="metric-num loss" id="eval-base-step">45.8%</span></td>
+                  <td><span class="metric-num" id="eval-base-step">62.5%</span></td>
                   <td><span class="metric-num" style="color:var(--muted)">N/A (unclassified)</span></td>
-                  <td><span class="metric-num" style="color:var(--muted)">0.0% (untested)</span></td>
+                  <td><span class="metric-num" style="color:var(--muted)" id="eval-base-replay">n/a (not tested)</span></td>
                   <td>24</td>
                 </tr>
                 <tr class="highlight">
                   <td><strong>Tracely (Staged + Replay)</strong><br><span style="font-size:0.75rem; color:var(--ok);">Candidate search + counterfactual replay + deterministic checker</span></td>
-                  <td><span class="metric-num win" id="eval-staged-step">91.7%</span></td>
-                  <td><span class="metric-num win" id="eval-staged-type">91.7%</span></td>
-                  <td><span class="metric-num win" id="eval-staged-replay">91.7%</span></td>
+                  <td><span class="metric-num win" id="eval-staged-step">54.2%</span></td>
+                  <td><span class="metric-num win" id="eval-staged-type">54.2%</span></td>
+                  <td><span class="metric-num win" id="eval-staged-replay">100.0%</span></td>
                   <td>24</td>
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          <!-- Evaluation Clarification Note -->
+          <div id="eval-rigor-note" style="font-size: 0.8rem; color: var(--text-dim); line-height: 1.5; margin-top: 0.85rem; padding: 0.85rem 1rem; background: var(--panel-elevated); border: 1px solid var(--line); border-radius: var(--radius-md);">
+            Replay-confirmed rate is not accuracy. It is the share of proposed interventions that made the deterministic checker pass, and the replay model is given the correct environment facts. Step accuracy for the staged method (54.2%) was lower than the single-pass baseline (62.5%) on this small test; in the meeting scenario, correcting the plan step also rescued the run, so more than one step was sufficient. The value of the method is verification and an explicit Unresolved outcome, not higher step accuracy. Sample: 24 synthetic variants from 3 scenario templates; results will not generalize without testing on public benchmarks such as Who&When.
           </div>
 
           <!-- Per-Scenario Breakdown -->
@@ -445,21 +458,21 @@
                 <span class="step-num">FAMILY: LAPTOP</span>
                 <div class="step-name">Bad Tool Output</div>
                 <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.3rem;">
-                  Baseline: <strong>50%</strong> · Tracely: <strong style="color:var(--ok)">100%</strong>
+                  Baseline: <strong>62.5%</strong> · Tracely: <strong style="color:var(--ok)">100%</strong>
                 </div>
               </div>
               <div class="mini-trace-step">
                 <span class="step-num">FAMILY: REFUND</span>
                 <div class="step-name">Bad Retrieval</div>
                 <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.3rem;">
-                  Baseline: <strong>38%</strong> · Tracely: <strong style="color:var(--ok)">88%</strong>
+                  Baseline: <strong>100%</strong> · Tracely: <strong style="color:var(--ok)">62.5%</strong>
                 </div>
               </div>
               <div class="mini-trace-step">
                 <span class="step-num">FAMILY: MEETING</span>
                 <div class="step-name">Bad Tool Args</div>
                 <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.3rem;">
-                  Baseline: <strong>50%</strong> · Tracely: <strong style="color:var(--ok)">88%</strong>
+                  Baseline: <strong>25%</strong> · Tracely: <strong style="color:var(--ok)">0% (Plan Rescued)</strong>
                 </div>
               </div>
             </div>
@@ -472,7 +485,7 @@
               Evaluation Limitations & Scientific Rigor Note
             </div>
             <ul class="limitations-list">
-              <li><strong>Synthetic & Small Sample:</strong> Scenarios were authored with planted faults and realistic decoys by the developer.</li>
+              <li><strong>Synthetic & Small Sample:</strong> Scenarios were authored with planted faults by the developer.</li>
               <li><strong>Simplified Replay:</strong> Replay is performed by prompting an LLM to continue from the patched prefix, not re-executing a live autonomous container.</li>
               <li><strong>Generalizability:</strong> Results demonstrate mechanism efficacy on controlled faults; evaluation against public benchmarks (such as Who&When) is the next engineering milestone.</li>
             </ul>
@@ -511,8 +524,12 @@
           </thead>
           <tbody>
             <tr>
+              <td>Model</td>
+              <td>An open-weight model (see config) served through a hosted API.</td>
+            </tr>
+            <tr>
               <td>Sample Traces</td>
-              <td>Authored by the developer, with planted faults and deceptive decoy steps.</td>
+              <td>Authored by the developer, with planted faults and realistic decoy steps.</td>
             </tr>
             <tr>
               <td>Candidate Search</td>
@@ -520,7 +537,7 @@
             </tr>
             <tr>
               <td>Counterfactual Replay</td>
-              <td>Simplified: the LLM continues the trace from the patched prefix; no real agent container is re-executed.</td>
+              <td>Simplified LLM-continues-the-trace replay (no real agent is re-run).</td>
             </tr>
             <tr>
               <td>Success Check</td>
@@ -542,7 +559,7 @@
         </table>
 
         <div style="font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1rem;">
-          <strong>No Claim of Attribution Primacy:</strong> Replay verification exists in prior published research (e.g., Who&When, AgenTracer, CausalFlow, REFLECT). Tracely focuses on the team-level triage workflow: verified grouping and automated regression guard synthesis.
+          <strong>No Claim of Attribution Primacy:</strong> Failure attribution and replay-based verification already exist in published research (e.g., AgenTracer, CausalFlow, Causal Agent Replay, REFLECT, Who&When). Tracely does not claim to be the first.
         </div>
       </div>
     </div>

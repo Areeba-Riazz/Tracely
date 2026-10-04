@@ -84,9 +84,12 @@
     evalMetaDate: document.getElementById('eval-meta-date'),
     evalMetaModel: document.getElementById('eval-meta-model'),
     evalBaseStep: document.getElementById('eval-base-step'),
+    evalBaseReplay: document.getElementById('eval-base-replay'),
     evalStagedStep: document.getElementById('eval-staged-step'),
     evalStagedType: document.getElementById('eval-staged-type'),
     evalStagedReplay: document.getElementById('eval-staged-replay'),
+    evalRigorNote: document.getElementById('eval-rigor-note'),
+    serverWakeupBanner: document.getElementById('server-wakeup-banner'),
 
     // Custom Modal
     btnOpenCustomModal: document.getElementById('btn-open-custom-modal'),
@@ -136,9 +139,33 @@
   }
 
   // =========================================================================
-  // Health & Config
+  // Health & Config & Wakeup Watcher
   // =========================================================================
+  let wakeupTimer = null;
+  let firstRequestCompleted = false;
+
+  function startWakeupTimer() {
+    if (firstRequestCompleted) return;
+    wakeupTimer = setTimeout(() => {
+      if (!firstRequestCompleted && elements.serverWakeupBanner) {
+        elements.serverWakeupBanner.classList.remove('hidden');
+      }
+    }, 5000);
+  }
+
+  function dismissWakeupBanner() {
+    firstRequestCompleted = true;
+    if (wakeupTimer) {
+      clearTimeout(wakeupTimer);
+      wakeupTimer = null;
+    }
+    if (elements.serverWakeupBanner) {
+      elements.serverWakeupBanner.classList.add('hidden');
+    }
+  }
+
   async function checkHealthAndConfig() {
+    startWakeupTimer();
     try {
       const [hRes, cRes] = await Promise.all([
         fetch('/api/health'),
@@ -146,6 +173,7 @@
       ]);
       const health = await hRes.json();
       const config = await cRes.json();
+      dismissWakeupBanner();
       state.config = config;
 
       const isLive = health.llm === 'live';
@@ -159,6 +187,7 @@
         updateModeButtons();
       }
     } catch (e) {
+      dismissWakeupBanner();
       elements.headerStatusDot.className = 'status-dot cached';
       elements.headerStatusText.textContent = 'LLM: Offline / Cached Fallback';
     }
@@ -717,12 +746,22 @@
       const staged = data.methods.staged_replay;
 
       if (base) {
-        elements.evalBaseStep.textContent = `${Math.round(base.step_accuracy * 100)}%`;
+        elements.evalBaseStep.textContent = `${(base.step_accuracy * 100).toFixed(1)}%`;
+        if (elements.evalBaseReplay) {
+          elements.evalBaseReplay.textContent = 'n/a (not tested)';
+        }
       }
       if (staged) {
-        elements.evalStagedStep.textContent = `${Math.round(staged.step_accuracy * 100)}%`;
-        elements.evalStagedType.textContent = `${Math.round(staged.failure_type_accuracy * 100)}%`;
-        elements.evalStagedReplay.textContent = `${Math.round(staged.replay_confirmed_rate * 100)}%`;
+        elements.evalStagedStep.textContent = `${(staged.step_accuracy * 100).toFixed(1)}%`;
+        elements.evalStagedType.textContent = `${(staged.failure_type_accuracy * 100).toFixed(1)}%`;
+        elements.evalStagedReplay.textContent = `${(staged.replay_confirmed_rate * 100).toFixed(1)}%`;
+      }
+
+      if (elements.evalRigorNote && base && staged) {
+        const stagedPct = (staged.step_accuracy * 100).toFixed(1);
+        const basePct = (base.step_accuracy * 100).toFixed(1);
+        const sampleN = data.n || 24;
+        elements.evalRigorNote.textContent = `Replay-confirmed rate is not accuracy. It is the share of proposed interventions that made the deterministic checker pass, and the replay model is given the correct environment facts. Step accuracy for the staged method (${stagedPct}%) was lower than the single-pass baseline (${basePct}%) on this small test; in the meeting scenario, correcting the plan step also rescued the run, so more than one step was sufficient. The value of the method is verification and an explicit Unresolved outcome, not higher step accuracy. Sample: ${sampleN} synthetic variants from 3 scenario templates; results will not generalize without testing on public benchmarks such as Who&When.`;
       }
     }
   }

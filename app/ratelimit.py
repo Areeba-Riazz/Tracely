@@ -4,8 +4,24 @@ from __future__ import annotations
 
 import time
 from collections import defaultdict, deque
+from typing import TYPE_CHECKING
 
 from . import config
+
+if TYPE_CHECKING:
+    from fastapi import Request
+
+
+def get_client_ip(request: Request) -> str:
+    """Extract client IP behind proxies using the first X-Forwarded-For address, or client host."""
+    forwarded = request.headers.get("x-forwarded-for")
+    if forwarded:
+        first = forwarded.split(",")[0].strip()
+        if first:
+            return first
+    if request.client and request.client.host:
+        return request.client.host
+    return "127.0.0.1"
 
 
 class RateLimiter:

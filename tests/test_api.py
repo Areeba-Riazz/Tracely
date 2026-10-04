@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 
 from app import cache, config
 from app.main import app, limiter
-from app.ratelimit import RateLimiter
+from app.ratelimit import RateLimiter, get_client_ip
 from app.schemas import Diagnosis
 
 
@@ -110,3 +110,22 @@ def test_rate_limit_falls_back_to_cache(tmp_path, monkeypatch):
     body = r.json()
     assert body["mode"] == "cached"
     assert any("rate limit" in line.lower() for line in body["limitations"])
+
+
+def test_get_client_ip_and_forwarded_for():
+    from unittest.mock import MagicMock
+
+    req_with_forwarded = MagicMock()
+    req_with_forwarded.headers = {"x-forwarded-for": "203.0.113.195, 70.41.3.18, 150.172.238.178"}
+    req_with_forwarded.client = MagicMock(host="10.0.0.1")
+    assert get_client_ip(req_with_forwarded) == "203.0.113.195"
+
+    req_without_forwarded = MagicMock()
+    req_without_forwarded.headers = {}
+    req_without_forwarded.client = MagicMock(host="192.168.1.50")
+    assert get_client_ip(req_without_forwarded) == "192.168.1.50"
+
+    req_no_client = MagicMock()
+    req_no_client.headers = {}
+    req_no_client.client = None
+    assert get_client_ip(req_no_client) == "127.0.0.1"

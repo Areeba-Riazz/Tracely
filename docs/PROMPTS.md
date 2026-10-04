@@ -123,4 +123,4 @@ Return: {"step": <int>, "reason": "..."}
 
 ### Rationale
 - Represents standard single-pass LLM attribution ("ask the model which step failed").
-- Used as the empirical control in `eval/run_eval.py` to measure the accuracy lift provided by Tracely's staged counterfactual replay.
+- Used as the empirical control in `eval/run_eval.py` to benchmark single-pass step identification against Tracely's staged counterfactual replay verification.

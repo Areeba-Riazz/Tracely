@@ -13,7 +13,7 @@ from . import cache, config, fleet
 from .checkers import check_substring
 from .engine import diagnose, load_scenario, list_scenarios, run_pipeline, stage_a, stage_b
 from .llm import LLMClient, LLMError
-from .ratelimit import RateLimiter
+from .ratelimit import RateLimiter, get_client_ip
 from .schemas import (
     Attempt,
     CustomTraceRequest,
@@ -101,13 +101,6 @@ def api_scenario(scenario_id: str):
     return payload
 
 
-def _client_ip(request: Request) -> str:
-    forwarded = request.headers.get("x-forwarded-for")
-    if forwarded:
-        return forwarded.split(",")[0].strip()
-    return request.client.host if request.client else "unknown"
-
-
 @app.post("/api/diagnose/custom")
 def api_diagnose_custom(body: CustomTraceRequest, request: Request):
     raw = body.model_dump_json()
@@ -134,7 +127,7 @@ def api_diagnose_custom(body: CustomTraceRequest, request: Request):
             },
             status_code=503,
         )
-    if not limiter.allow(_client_ip(request)):
+    if not limiter.allow(get_client_ip(request)):
         return JSONResponse(
             {"detail": "Live rate limit reached. Try again later."},
             status_code=429,
@@ -204,13 +197,13 @@ def api_diagnose(scenario_id: str, request: Request, mode: str = "live"):
             return JSONResponse(cached.model_dump())
         return JSONResponse({"detail": "No cached result for this case."}, status_code=404)
 
-    ip = _client_ip(request)
+    ip = get_client_ip(request)
     if mode == "live" and not limiter.allow(ip):
         cached = cache.load_cached(scenario_id)
         if cached:
             extra = list(cached.limitations)
             extra.append("Live rate limit reached (10/hour). Showing a cached result.")
-            return JSONResponse(cached.model_copy(update={"limitations": extra}).model_dump())
+            return JSONResponse(cached.model_copy(update={"limitations": extra, "mode": "cached"}).model_dump())
         return JSONResponse(
             {
                 "detail": "Live rate limit reached. Try cached mode, or wait before running live again.",
@@ -227,7 +220,7 @@ def api_diagnose(scenario_id: str, request: Request, mode: str = "live"):
         if cached:
             extra = list(cached.limitations)
             extra.append("Live call failed; showing a cached result.")
-            return JSONResponse(cached.model_copy(update={"limitations": extra}).model_dump())
+            return JSONResponse(cached.model_copy(update={"limitations": extra, "mode": "cached"}).model_dump())
         return JSONResponse({"detail": "Diagnosis failed and no cache is available."}, status_code=503)
 
 
