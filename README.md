@@ -177,7 +177,3 @@ Failure attribution and replay-based verification already exist in published res
 **Positioning Statement:** *Tracely is a practical, open prototype that builds on published attribution and replay methods, focusing on the team-level workflow: verifying causes per run, grouping them across many failed runs, and turning each confirmed cause into an automated regression test.*
 
 ---
-
-## 10. License
-
-MIT License. See [LICENSE](LICENSE) for details.
